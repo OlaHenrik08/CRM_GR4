@@ -164,6 +164,13 @@ For eksempel må en ekstern MySQL-tjeneste bruke verdiene for vert, bruker,
 passord, database og port som tjenesten oppgir. Ikke legg inn passord direkte
 i `db.php` eller commit hemmeligheter til Git.
 
+Hvis tilkoblingen feiler med `getaddrinfo` eller «Name or service not known»,
+kan serveren ikke slå opp vertsnavnet. Kontroller at `DB_HOST` er det eksakte
+databasevertsnavnet fra databaseleverandøren (ikke en URL eller et brukernavn),
+og at tjenesten er tilgjengelig fra hostingplattformen. Kontroller også at
+`DB_PORT` er porten leverandøren oppgir, og at miljøvariablene er satt på
+applikasjonens kjørende tjeneste.
+
 ### Steg 4: Start applikasjonen
 
 Åpne nettleseren og gå til:

@@ -31,7 +31,7 @@ mysqli_ssl_set(
 );
 
 // Koble til Aiven
-$connected = $conn->real_connect(
+$connected = @$conn->real_connect(
     $servername,
     $username,
     $password,
