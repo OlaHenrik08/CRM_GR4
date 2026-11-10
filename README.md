@@ -152,14 +152,17 @@ Eller importer filen via phpMyAdmin.
 
 ### Steg 3: Konfigurer databasetilkobling
 
-Åpne `db.php` og oppdater tilkoblingsvariablene:
+Sett disse miljøvariablene i webserveren eller hostingplattformen:
 
-```php
-$servername = "localhost";
-$username   = "ditt_brukernavn";
-$password   = "ditt_passord";
-$db         = "CRM_GR4";
-```
+- `DB_HOST`: databasevert, for eksempel `localhost`
+- `DB_USER`: databasebruker
+- `DB_PASSWORD`: databasepassord
+- `DB_NAME`: databasenavn
+- `DB_PORT`: databaseport (valgfri; standard er `3306`)
+
+For eksempel må en ekstern MySQL-tjeneste bruke verdiene for vert, bruker,
+passord, database og port som tjenesten oppgir. Ikke legg inn passord direkte
+i `db.php` eller commit hemmeligheter til Git.
 
 ### Steg 4: Start applikasjonen
 

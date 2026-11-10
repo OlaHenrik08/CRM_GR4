@@ -1,14 +1,14 @@
-
 <?php
 
 mysqli_report(MYSQLI_REPORT_OFF);
 
-// Hent verdier fra Render Environment Variables
-$servername = getenv('olahenrik-crm-sql-olahenrik08-535f.j.aivencloud.com');
-$username   = getenv('avnadmin');
-$password   = getenv('AVNS_qUezy1tyRwpTUzLO8j3');
-$db         = getenv('defaultdb');
-$port       = (int) (getenv('26982') ?: 3306);
+// Hent databaseverdier fra miljøvariabler
+$servername = getenv('DB_HOST');
+$username   = getenv('DB_USER');
+$password   = getenv('DB_PASSWORD');
+$db         = getenv('DB_NAME');
+$portValue  = getenv('DB_PORT');
+$port       = $portValue !== false && $portValue !== '' ? (int) $portValue : 3306;
 
 // Kontroller at alle nødvendige verdier finnes
 if (!$servername || !$username || !$password || !$db) {
@@ -54,4 +54,3 @@ $conn->set_charset('utf8mb4');
 function h($s) {
     return htmlspecialchars($s ?? '', ENT_QUOTES, 'UTF-8');
 }
-?>
